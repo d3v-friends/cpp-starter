@@ -145,7 +145,7 @@ function(generate_header)
     # 순서를 고정해야 내용이 매번 같음 → 재빌드 안 일어남
     list(SORT _HEADERS)
 
-    set(_CONTENT "// 자동 생성 파일 (generate_header). 직접 수정하지 말 것\n#pragma once\n\n")
+    set(_CONTENT "// 자동 생성 파일 (generate_header)\n#pragma once\n\n")
     foreach (_HEADER IN LISTS _HEADERS)
         cmake_path(RELATIVE_PATH _HEADER BASE_DIRECTORY "${ARG_BASE_DIR}" OUTPUT_VARIABLE _REL)
         string(APPEND _CONTENT "#include \"${_REL}\"\n")
